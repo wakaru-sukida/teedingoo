@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>teedingoo.com | ขายที่ดิน 50 แปลง อ.สังขะ จ.สุรินทร์</title>
+  <meta name="description" content="ที่ดินแปลงใหญ่คุณภาพ 50 ล็อก 50 ตารางวา/ล็อก ราคา 100,000 บาท/ตารางวา ที่ อ.สังขะ จ.สุรินทร์ เหลือเพียง 35 แปลง ลงทุนคุ้ม ทำเลดี">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Noto+Sans+Thai:wght@300;400;500;600&amp;display=swap');
+    
+    :root {
+      --primary-green: #166534;
+    }
+    
+    body {
+      font-family: 'Inter', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+    }
+    
+    .tail-container {
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+      font-weight: 700;
+      color: #166534;
+    }
+
+    .pastel-green {
+      background-color: #ecfdf5;
+    }
+
+    .land-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .land-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+
+    .plot {
+      transition: all 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    
+    .plot:hover {
+      transform: scale(1.08);
+      z-index: 10;
+      box-shadow: 0 0 0 3px #166534;
+    }
+    
+    .plot.reserved {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+    
+    .plot.reserved:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .nav-link {
+      transition: color 0.2s ease;
+    }
+    
+    .nav-link:hover {
+      color: #166534;
+    }
+
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal {
+      animation: modalPop 0.2s ease forwards;
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .plot-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .plot-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+      }
+    }
+
+    .benefit-card {
+      transition: all 0.3s ease;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .faq-question {
+      transition: all 0.2s ease;
+    }
+
+    .smooth-scroll {
+      scroll-behavior: smooth;
+    }
+
+    .hero-overlay {
+      background: linear-gradient(to bottom, rgba(16, 52, 35, 0.35), rgba(16, 52, 35, 0.55));
+    }
+
+    .price-tag {
+      background: linear-gradient(90deg, #166534, #4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+
+    .land-img {
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    
+    .land-img:hover {
+      transform: scale(1.03);
+    }
+
+    .nav-scrolled {
+      box-shadow: 0 1px 0 0 #e5e7eb;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="smooth-scroll bg-white text-slate-800">
+  <!-- NAVBAR -->
+  <nav id="navbar" class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="tail-container px-6">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <div class="flex items-center gap-x-3">
+          <div class="w-10 h-10 bg-emerald-700 rounded-2xl flex items-center justify-center shadow-inner">
+            <i class="fa-solid fa-leaf text-white text-2xl"></i>
+          </div>
+          <div>
+            <div class="font-bold text-2xl tracking-tighter text-emerald-900">teedingoo</div>
+            <div class="text-[9px] text-emerald-700 -mt-1.5 font-medium tracking-[2px]">LAND • SURIN</div>
+          </div>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+          <a href="#about" class="nav-link text-slate-600 hover:text-emerald-800">รายละเอียด</a>
+          <a href="#plots" class="nav-link text-slate-600 hover:text-emerald-800">แปลงที่ดิน</a>
+          <a href="#gallery" class="nav-link text-slate-600 hover:text-emerald-800">ภาพตัวอย่างที่ดิน</a>
+          <a href="#location" class="nav-link text-slate-600 hover:text-emerald-800">ที่ตั้ง</a>
+        </div>
+
+        <div class="flex items-center gap-x-3">
+          <!-- CTA -->
+          <a href="#contact" 
+             class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-sm font-semibold shadow-sm transition-all">
+            <i class="fa-solid fa-calendar-check mr-2"></i>
+            <span>จองเลย</span>
+          </a>
+          
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn"
+                  class="md:hidden w-10 h-10 flex items-center justify-center text-emerald-700 hover:bg-emerald-50 rounded-2xl transition-colors"
+                  aria-label="เปิดเมนู">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t bg-white px-6 py-4">
+      <div class="flex flex-col gap-y-1 text-sm font-medium">
+        <a href="#about" class="py-2.5 px-3 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 rounded-xl">รายละเอียดที่ดิน</a>
+        <a href="#plots" class="py-2.5 px-3 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 rounded-xl">เลือกแปลงที่ดิน</a>
+        <a href="#gallery" class="py-2.5 px-3 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 rounded-xl">ภาพตัวอย่างที่ดิน</a>
+        <a href="#location" class="py-2.5 px-3 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 rounded-xl">ที่ตั้ง</a>
+        <a href="#contact" class="mt-2 flex items-center justify-center px-5 py-3 rounded-2xl bg-emerald-700 text-white font-semibold">
+          <i class="fa-solid fa-calendar-check mr-2"></i> จองแปลงที่ดิน
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="relative h-[100dvh] min-h-[620px] flex items-center overflow-hidden bg-emerald-950">
+    <div class="absolute inset-0">
+      <img src="assets/images/wide-aerial.jpg" 
+           alt="ภาพมุมสูงที่ดินแปลงใหญ่ อำเภอสังขะ จังหวัดสุรินทร์" 
+           class="w-full h-full object-cover opacity-90">
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+    
+    <div class="tail-container px-6 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-x-2 bg-white/95 text-emerald-800 text-xs font-semibold tracking-widest px-4 py-1.5 rounded-3xl mb-6 shadow">
+          <i class="fa-solid fa-map-marked"></i>
+          <span>อ.สังขะ • จ.สุรินทร์</span>
+        </div>
+
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-white leading-none">
+          ที่ดิน 50 แปลง<br>
+          พร้อมลงทุน <span class="text-emerald-300">เท่านั้น</span>
+        </h1>
+        
+        <p class="mt-6 max-w-lg text-xl text-white/90 font-light">
+          50 ล็อก • แปลงละ 50 ตารางวา<br>
+          ราคา 100,000 บาท/ตารางวา • แปลงละ 5 ล้านบาท
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="#plots" 
+             class="inline-flex items-center justify-center gap-x-3 px-8 py-4 rounded-3xl bg-white text-emerald-900 font-semibold text-base shadow-lg active:scale-[0.985] transition hover:bg-emerald-50">
+            <span>ดูแปลงที่ว่าง</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#contact" 
+             class="inline-flex items-center justify-center gap-x-3 px-8 py-4 rounded-3xl border border-white/70 hover:bg-white/10 text-white font-semibold text-base transition">
+            <span>ติดต่อสอบถาม</span>
+          </a>
+        </div>
+
+        <div class="mt-8 flex items-center gap-x-4 text-sm">
+          <div class="flex -space-x-1">
+            <div class="w-6 h-6 rounded-full bg-emerald-400 ring-2 ring-emerald-950"></div>
+            <div class="w-6 h-6 rounded-full bg-emerald-300 ring-2 ring-emerald-950"></div>
+            <div class="w-6 h-6 rounded-full bg-white ring-2 ring-emerald-950"></div>
+          </div>
+          <div class="text-emerald-200 text-sm">จองแล้ว 15 แปลง (30%)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block">
+      <a href="#about" class="flex flex-col items-center text-white/70 hover:text-white text-xs tracking-widest">
+        <span>เลื่อนเพื่อดูเพิ่ม</span>
+        <i class="fa-solid fa-chevron-down mt-1"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- TRUST / QUICK STATS -->
+  <div class="tail-container px-6 -mt-5 relative z-10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 bg-white rounded-3xl shadow-xl border border-slate-100 p-1">
+      <div class="flex items-center gap-x-4 px-5 py-4 rounded-3xl">
+        <div class="w-11 h-11 flex-shrink-0 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center">
+          <i class="fa-solid fa-chart-pie text-xl"></i>
+        </div>
+        <div>
+          <div class="font-semibold text-3xl tracking-tighter text-emerald-900">50</div>
+          <div class="text-xs text-slate-500 -mt-0.5">แปลงทั้งหมด</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-x-4 px-5 py-4 rounded-3xl">
+        <div class="w-11 h-11 flex-shrink-0 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center">
+          <i class="fa-solid fa-lock text-xl"></i>
+        </div>
+        <div>
+          <div class="font-semibold text-3xl tracking-tighter text-emerald-900">15</div>
+          <div class="text-xs text-slate-500 -mt-0.5">จองแล้ว (30%)</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-x-4 px-5 py-4 rounded-3xl">
+        <div class="w-11 h-11 flex-shrink-0 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center">
+          <i class="fa-solid fa-check text-xl"></i>
+        </div>
+        <div>
+          <div class="font-semibold text-3xl tracking-tighter text-emerald-900">35</div>
+          <div class="text-xs text-slate-500 -mt-0.5">แปลงว่าง</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-x-4 px-5 py-4 rounded-3xl bg-emerald-50">
+        <div>
+          <div class="text-xs text-emerald-600 font-medium">เริ่มต้นเพียง</div>
+          <div class="font-bold text-3xl tracking-tighter text-emerald-900">5,000,000</div>
+          <div class="text-xs text-emerald-700 -mt-0.5">บาท / แปลง</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT THE LAND -->
+  <section id="about" class="tail-container px-6 pt-16 pb-10">
+    <div class="grid md:grid-cols-12 gap-x-12 gap-y-8 items-center">
+      <div class="md:col-span-7">
+        <div class="uppercase tracking-[3px] text-emerald-600 text-xs font-semibold mb-3">TEEDINGOO • SURIN</div>
+        <h2 class="section-title tracking-tighter">ที่ดินแปลงใหญ่คุณภาพ<br>พร้อมศักยภาพการลงทุน</h2>
+        
+        <div class="mt-6 text-lg text-slate-600 max-w-prose">
+          ที่ดินเนื้อที่รวม <span class="font-semibold text-emerald-800">2,500 ตารางวา</span> (ประมาณ 10 ไร่) 
+          แบ่งเป็น 50 แปลงย่อย แปลงละ 50 ตารางวา ตั้งอยู่ในตำบลสังขะ อำเภอสังขะ จังหวัดสุรินทร์ 
+          ทำเลที่กำลังเจริญเติบโต เหมาะสำหรับการสร้างบ้านพักอาศัย ทำเกษตรกรรม หรือถือครองเพื่อลงทุนระยะยาว
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="flex gap-3">
+            <i class="fa-solid fa-check-circle text-emerald-600 mt-1"></i>
+            <div class="text-sm"><span class="font-medium">โฉนดครุฑแดง</span><br>เอกสารชัดเจน</div>
+          </div>
+          <div class="flex gap-3">
+            <i class="fa-solid fa-check-circle text-emerald-600 mt-1"></i>
+            <div class="text-sm"><span class="font-medium">ถนนคอนกรีต</span><br>เข้าถึงสะดวก</div>
+          </div>
+          <div class="flex gap-3">
+            <i class="fa-solid fa-check-circle text-emerald-600 mt-1"></i>
+            <div class="text-sm"><span class="font-medium">ดินอุดมสมบูรณ์</span><br>น้ำดี ไฟฟ้าถึง</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="bg-emerald-50 rounded-3xl p-6 border border-emerald-100">
+          <div class="text-sm font-semibold text-emerald-700 mb-4">ข้อมูลราคา</div>
+          
+          <div class="space-y-4 text-sm">
+            <div class="flex justify-between items-baseline border-b border-emerald-100 pb-3">
+              <div class="text-slate-600">ราคาต่อตารางวา</div>
+              <div class="font-semibold text-xl text-emerald-900">100,000 <span class="text-xs font-normal text-slate-500">บาท</span></div>
+            </div>
+            <div class="flex justify-between items-baseline border-b border-emerald-100 pb-3">
+              <div class="text-slate-600">ขนาดต่อแปลง</div>
+              <div class="font-semibold text-xl text-emerald-900">50 <span class="text-xs font-normal text-slate-500">ตารางวา</span></div>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <div class="font-medium text-emerald-800">ราคาเต็มต่อแปลง</div>
+              <div class="font-extrabold text-3xl tracking-tighter text-emerald-900">5,000,000 <span class="font-normal text-sm">บาท</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVAILABILITY + INTERACTIVE PLOT GRID -->
+  <section id="plots" class="bg-emerald-950 py-14">
+    <div class="tail-container px-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-y-3 mb-8">
+        <div>
+          <div class="uppercase tracking-[2.5px] text-emerald-400 text-xs font-semibold mb-1">AVAILABILITY</div>
+          <h3 class="text-white text-3xl font-semibold tracking-tight">เลือกแปลงที่ดินที่ต้องการ</h3>
+        </div>
+        <div class="flex items-center gap-x-4 text-sm">
+          <div class="flex items-center gap-x-2">
+            <div class="w-4 h-4 rounded bg-emerald-400"></div>
+            <span class="text-emerald-200">ว่าง (35)</span>
+          </div>
+          <div class="flex items-center gap-x-2">
+            <div class="w-4 h-4 rounded bg-slate-400"></div>
+            <span class="text-emerald-200">จองแล้ว (15)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div class="inline-flex items-center bg-white/10 text-white text-sm font-medium rounded-3xl px-5 h-9">
+          <span class="text-emerald-300 font-semibold">35 แปลง</span> <span class="mx-1.5 opacity-60">•</span> เหลือให้เลือก
+        </div>
+        <div onclick="filterPlots('all')" class="cursor-pointer inline-flex items-center bg-white/10 hover:bg-white/20 transition text-white text-sm font-medium rounded-3xl px-5 h-9">แสดงทั้งหมด</div>
+        <div onclick="filterPlots('available')" class="cursor-pointer inline-flex items-center bg-emerald-400/90 hover:bg-emerald-400 text-emerald-950 text-sm font-semibold rounded-3xl px-5 h-9">เฉพาะแปลงว่าง</div>
+      </div>
+
+      <!-- Interactive Plot Grid -->
+      <div id="plot-grid" class="plot-grid bg-white/5 p-4 rounded-3xl border border-white/10">
+        <!-- Populated by JavaScript -->
+      </div>
+
+      <p class="text-center text-xs text-emerald-300 mt-5">คลิกที่แปลงสีเขียวเพื่อจองทันที • แปลงที่จองแล้วจะแสดงเป็นสีเทา</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="tail-container px-6 py-16">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <div class="text-emerald-600 text-xs tracking-[2px] font-semibold">GALLERY</div>
+        <h3 class="section-title tracking-tight">ภาพตัวอย่างที่ดิน</h3>
+      </div>
+      <div class="hidden md:block text-sm text-emerald-600">ภาพตัวอย่างจริงจากพื้นที่ • ทำเลสังขะ</div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="group relative overflow-hidden rounded-3xl shadow-sm border border-slate-100 aspect-video">
+        <img src="assets/images/wide-aerial.jpg" alt="ภาพมุมกว้างแปลงที่ดินจากมุมสูง" 
+             class="land-img w-full h-full object-cover">
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5">
+          <div class="text-white text-sm font-medium">มุมสูงกว้าง • การแบ่งแปลงชัดเจน</div>
+        </div>
+      </div>
+      
+      <div class="group relative overflow-hidden rounded-3xl shadow-sm border border-slate-100 aspect-video">
+        <img src="assets/images/aerial-grid.jpg" alt="ภาพมุมสูงแสดงการแบ่งล็อก 50 แปลง" 
+             class="land-img w-full h-full object-cover">
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5">
+          <div class="text-white text-sm font-medium">มุมสูงแสดงกริดแปลงทั้ง 50 ล็อก</div>
+        </div>
+      </div>
+      
+      <div class="group relative overflow-hidden rounded-3xl shadow-sm border border-slate-100 aspect-video lg:aspect-auto lg:row-span-2">
+        <img src="assets/images/plots-overview.jpg" alt="ภาพรวมแปลงที่ดินพร้อมป้ายบอกแปลง" 
+             class="land-img w-full h-full object-cover">
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5">
+          <div class="text-white text-sm font-medium">ภาพรวมทำเล • ป้ายแปลงชัดเจน</div>
+        </div>
+      </div>
+      
+      <div class="group relative overflow-hidden rounded-3xl shadow-sm border border-slate-100 aspect-video">
+        <img src="assets/images/golden-scenic.jpg" alt="ภาพบรรยากาศทองคำของที่ดิน" 
+             class="land-img w-full h-full object-cover">
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5">
+          <div class="text-white text-sm font-medium">บรรยากาศพระอาทิตย์ตก • ศักยภาพสูง</div>
+        </div>
+      </div>
+      
+      <div class="group relative overflow-hidden rounded-3xl shadow-sm border border-slate-100 aspect-video">
+        <img src="assets/images/boundary-detail.jpg" alt="รายละเอียดเส้นแบ่งเขตและไม้ปักแปลง" 
+             class="land-img w-full h-full object-cover">
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5">
+          <div class="text-white text-sm font-medium">รายละเอียดเส้นเขตแปลง • คุณภาพชัด</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location" class="bg-emerald-50 py-14 border-y border-emerald-100">
+    <div class="tail-container px-6">
+      <div class="grid md:grid-cols-2 gap-x-14 gap-y-8 items-center">
+        <div>
+          <div class="uppercase tracking-widest text-xs text-emerald-600 font-semibold">LOCATION</div>
+          <h3 class="text-3xl font-semibold tracking-tight text-emerald-900 mt-2">ตำบลสังขะ อำเภอสังขะ<br>จังหวัดสุรินทร์</h3>
+          
+          <div class="mt-5 space-y-3 text-[15px]">
+            <div class="flex gap-3">
+              <i class="fa-solid fa-location-dot mt-1 text-emerald-600"></i>
+              <div>อยู่ห่างจากตัวอำเภอสังขะเพียง 4 กิโลเมตร<br>ใกล้ตลาดนัดชุมชน โรงเรียน และสถานีอนามัย</div>
+            </div>
+            <div class="flex gap-3">
+              <i class="fa-solid fa-road mt-1 text-emerald-600"></i>
+              <div>เชื่อมต่อกับถนนสายหลักไปยังตัวเมืองสุรินทร์ (ประมาณ 28 กม.)</div>
+            </div>
+            <div class="flex gap-3">
+              <i class="fa-solid fa-tree mt-1 text-emerald-600"></i>
+              <div>ล้อมรอบด้วยพื้นที่เกษตรกรรมและธรรมชาติที่อุดมสมบูรณ์</div>
+            </div>
+          </div>
+
+          <button onclick="openMap()"
+                  class="mt-7 inline-flex items-center gap-x-2.5 font-semibold px-6 py-3 bg-white rounded-2xl shadow hover:shadow-md text-emerald-800 border border-emerald-100 hover:border-emerald-200 transition">
+            <i class="fa-solid fa-map text-emerald-600"></i>
+            <span>เปิดแผนที่ Google Maps</span>
+          </button>
+        </div>
+
+        <div class="rounded-3xl overflow-hidden shadow-xl border border-emerald-200">
+          <div class="bg-white p-5">
+            <div class="font-medium text-emerald-900">พิกัดโดยประมาณ</div>
+            <div class="font-mono text-sm mt-1 text-emerald-700">14.6361° N, 103.8528° E</div>
+            <div class="mt-3 text-xs text-slate-500">ตำบลสังขะ อำเภอสังขะ จังหวัดสุรินทร์ 32150</div>
+          </div>
+          <div class="h-px bg-emerald-100"></div>
+          <img src="assets/images/golden-scenic.jpg" alt="บรรยากาศรอบที่ดินสังขะ" class="w-full h-64 object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="tail-container px-6 py-16">
+    <div class="text-center mb-10">
+      <div class="text-emerald-600 tracking-[2.5px] text-xs font-semibold">WHY TEEDINGOO</div>
+      <h3 class="text-3xl font-semibold tracking-tight mt-2">ทำไมต้องเลือกที่ดินแปลงนี้</h3>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="benefit-card bg-white border border-slate-100 p-6 rounded-3xl">
+        <i class="fa-solid fa-handshake text-3xl text-emerald-600"></i>
+        <div class="mt-5 font-semibold text-lg">ราคาสมเหตุสมผล</div>
+        <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">เพียง 100,000 บาทต่อตารางวา ถือว่าคุ้มค่ามากเมื่อเทียบกับทำเลใกล้เคียง</p>
+      </div>
+      <div class="benefit-card bg-white border border-slate-100 p-6 rounded-3xl">
+        <i class="fa-solid fa-home text-3xl text-emerald-600"></i>
+        <div class="mt-5 font-semibold text-lg">หลากหลายการใช้งาน</div>
+        <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">เหมาะสร้างบ้านเดี่ยว บ้านพักตากอากาศ เกษตรผสมผสาน หรือแบ่งขายต่อ</p>
+      </div>
+      <div class="benefit-card bg-white border border-slate-100 p-6 rounded-3xl">
+        <i class="fa-solid fa-seedling text-3xl text-emerald-600"></i>
+        <div class="mt-5 font-semibold text-lg">ดินดี น้ำอุดม</div>
+        <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">พื้นที่ราบเรียบ ดินร่วนซุย เหมาะกับการเพาะปลูกและการก่อสร้าง</p>
+      </div>
+      <div class="benefit-card bg-white border border-slate-100 p-6 rounded-3xl">
+        <i class="fa-solid fa-car text-3xl text-emerald-600"></i>
+        <div class="mt-5 font-semibold text-lg">การเดินทางสะดวก</div>
+        <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">มีถนนคอนกรีตเข้าถึงแปลง ใกล้ชุมชนและบริการสาธารณะ</p>
+      </div>
+      <div class="benefit-card bg-white border border-slate-100 p-6 rounded-3xl">
+        <i class="fa-solid fa-chart-line text-3xl text-emerald-600"></i>
+        <div class="mt-5 font-semibold text-lg">ศักยภาพการเติบโต</div>
+        <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">พื้นที่อีสานตอนล่างกำลังพัฒนา การลงทุนถือครองระยะยาวมีแนวโน้มดี</p>
+      </div>
+      <div class="benefit-card bg-white border border-slate-100 p-6 rounded-3xl">
+        <i class="fa-solid fa-file-contract text-3xl text-emerald-600"></i>
+        <div class="mt-5 font-semibold text-lg">เอกสารชัดเจน</div>
+        <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">โฉนดครุฑแดง ตรวจสอบง่าย สามารถโอนกรรมสิทธิ์ได้ทันที</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO BUY / PROCESS -->
+  <section class="tail-container px-6 pb-12">
+    <div class="bg-emerald-900 rounded-3xl px-8 py-9 text-white">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <div class="uppercase text-xs tracking-widest text-emerald-300 mb-2">3 ขั้นตอนง่าย ๆ</div>
+          <div class="text-3xl font-semibold tracking-tight">วิธีการจองและซื้อ</div>
+        </div>
+        
+        <div class="md:col-span-2 grid sm:grid-cols-3 gap-6">
+          <div class="flex gap-x-4">
+            <div class="flex-shrink-0 w-8 h-8 bg-emerald-300 text-emerald-900 rounded-2xl flex items-center justify-center font-bold text-lg">1</div>
+            <div class="text-sm">
+              <div class="font-semibold mb-1">เลือกแปลงที่ต้องการ</div>
+              <div class="opacity-80">กดที่แปลงว่างในกริดด้านบน หรือติดต่อเราโดยตรง</div>
+            </div>
+          </div>
+          <div class="flex gap-x-4">
+            <div class="flex-shrink-0 w-8 h-8 bg-emerald-300 text-emerald-900 rounded-2xl flex items-center justify-center font-bold text-lg">2</div>
+            <div class="text-sm">
+              <div class="font-semibold mb-1">กรอกข้อมูลจอง</div>
+              <div class="opacity-80">กรอกชื่อ เบอร์โทร และรายละเอียดเพิ่มเติม เราจะติดต่อกลับภายใน 2 ชั่วโมง</div>
+            </div>
+          </div>
+          <div class="flex gap-x-4">
+            <div class="flex-shrink-0 w-8 h-8 bg-emerald-300 text-emerald-900 rounded-2xl flex items-center justify-center font-bold text-lg">3</div>
+            <div class="text-sm">
+              <div class="font-semibold mb-1">ชำระเงิน + โอนโฉนด</div>
+              <div class="opacity-80">มัดจำหรือชำระเต็มจำนวนได้ตามสะดวก เราดูแลเรื่องเอกสารให้ครบถ้วน</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="tail-container px-6 py-8">
+    <div class="text-center mb-8">
+      <div class="text-emerald-600 tracking-widest text-xs font-semibold">REAL BUYERS</div>
+      <h4 class="text-2xl font-semibold text-emerald-900">เสียงจากผู้ที่สนใจและจองแล้ว</h4>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-3xl border p-6 text-sm">
+        <div class="flex gap-x-0.5 text-emerald-400 mb-3">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <div class="italic">"แปลงที่ดินราคาดีมาก ทำเลเงียบสงบ เหมาะทำบ้านพักสำหรับครอบครัว ทีมงานตอบเร็วและให้ข้อมูลชัด"</div>
+        <div class="mt-5 text-xs">
+          <span class="font-semibold">คุณวิชัย รัตนประเสริฐ</span><br>
+          <span class="text-slate-500">นักลงทุนจากกรุงเทพฯ</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl border p-6 text-sm">
+        <div class="flex gap-x-0.5 text-emerald-400 mb-3">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+        </div>
+        <div class="italic">"ซื้อ 2 แปลงเพื่อทำเกษตรผสมผสาน ราคาต่อตารางวาดีที่สุดที่เคยเห็นในโซนนี้ ดินดีจริง"</div>
+        <div class="mt-5 text-xs">
+          <span class="font-semibold">คุณสุภาพร และคุณสมเกียรติ</span><br>
+          <span class="text-slate-500">เกษตรกร • จ.สุรินทร์</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl border p-6 text-sm">
+        <div class="flex gap-x-0.5 text-emerald-400 mb-3">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <div class="italic">"ติดต่อแล้วได้ภาพตัวอย่างที่ดิน และรายละเอียดแปลงชัดเจนมาก ตอนนี้จองแปลงที่ 22 และ 31 ไว้แล้ว รอโอน"</div>
+        <div class="mt-5 text-xs">
+          <span class="font-semibold">คุณธนากร พงศ์เพชร</span><br>
+          <span class="text-slate-500">ผู้ประกอบการ • ขอนแก่น</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="tail-container px-6 py-12">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-9">
+        <h3 class="font-semibold text-2xl tracking-tight">คำถามที่พบบ่อย</h3>
+      </div>
+
+      <div class="space-y-2">
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="faq-question w-full flex justify-between items-center px-6 py-4 text-left hover:bg-emerald-50 font-medium">
+            <span>ต้องจองยังไง และสามารถผ่อนได้ไหม?</span>
+            <i class="fa-solid fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600">
+            สามารถเลือกแปลงจากกริดด้านบนแล้วกรอกฟอร์มได้เลย หรือติดต่อผ่านเบอร์โทร/ไลน์โดยตรง เรารองรับการผ่อนชำระกับธนาคารหรือผ่อนตรงกับเจ้าของได้ตามความสะดวก
+          </div>
+        </div>
+        
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="faq-question w-full flex justify-between items-center px-6 py-4 text-left hover:bg-emerald-50 font-medium">
+            <span>ที่ดินมีโฉนดไหม? ตรวจสอบเอกสารได้ที่ไหน?</span>
+            <i class="fa-solid fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600">
+            มีโฉนดครุฑแดงถูกต้องตามกฎหมาย สามารถตรวจสอบที่สำนักงานที่ดินจังหวัดสุรินทร์ หรือเราสามารถจัดเตรียมเอกสารให้ดูก่อนได้
+          </div>
+        </div>
+        
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="faq-question w-full flex justify-between items-center px-6 py-4 text-left hover:bg-emerald-50 font-medium">
+            <span>แปลงที่ดินมีขนาดเท่ากันทุกแปลงหรือไม่?</span>
+            <i class="fa-solid fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600">
+            ทุกแปลงขนาดเท่ากันเป๊ะ 50 ตารางวา แบ่งแบบเป็นระเบียบ มีเส้นทางสาธารณะเข้าถึง
+          </div>
+        </div>
+        
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="faq-question w-full flex justify-between items-center px-6 py-4 text-left hover:bg-emerald-50 font-medium">
+            <span>ใกล้แหล่งอำนวยความสะดวกแค่ไหน?</span>
+            <i class="fa-solid fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-600">
+            ใกล้ตลาดนัดสังขะ 4 กม. โรงพยาบาลสังขะ 6 กม. และตัวเมืองสุรินทร์ประมาณ 28 กม. มีโรงเรียนและวัดใกล้เคียง
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA + CONTACT FORM -->
+  <section id="contact" class="tail-container px-6 pb-20">
+    <div class="bg-gradient-to-br from-emerald-800 to-emerald-900 text-white rounded-[3rem] px-7 py-10 md:px-10 md:py-12 shadow-2xl">
+      <div class="grid lg:grid-cols-2 gap-x-12 gap-y-10">
+        <!-- Left info -->
+        <div>
+          <div class="uppercase tracking-[3px] text-emerald-300 text-xs">LAST CHANCE</div>
+          <h2 class="mt-2 text-4xl font-bold tracking-tighter leading-none">พร้อมลงทุน<br>กับที่ดิน 50 แปลง<br>แล้วหรือยัง?</h2>
+          <p class="mt-4 max-w-sm text-emerald-200">เหลือเพียง 35 แปลงเท่านั้น รีบจองก่อนแปลงที่ต้องการถูกจอง</p>
+          
+          <div class="mt-7 text-sm">
+            <div class="font-medium mb-1 text-emerald-300">ติดต่อโดยตรง</div>
+            <div class="flex items-center gap-x-2">
+              <a href="tel:0861234567" class="flex items-center gap-x-2 bg-white/10 hover:bg-white/20 px-4 py-1.5 rounded-2xl text-sm transition">
+                <i class="fa-solid fa-phone"></i>
+                <span>086-123-4567</span>
+              </a>
+              <a href="https://line.me/ti/p/~teedingoo" target="_blank" class="flex items-center gap-x-2 bg-white/10 hover:bg-white/20 px-4 py-1.5 rounded-2xl text-sm transition">
+                <i class="fa-brands fa-line"></i>
+                <span>@teedingoo</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div>
+          <form id="contact-form" onsubmit="submitContactForm(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs tracking-wider text-emerald-300 block mb-1.5">ชื่อ-นามสกุล</label>
+                <input type="text" id="name" required class="w-full bg-white/95 text-emerald-950 placeholder:text-emerald-700/60 px-4 py-3 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="สมชาย ใจดี">
+              </div>
+              <div>
+                <label class="text-xs tracking-wider text-emerald-300 block mb-1.5">เบอร์โทรศัพท์</label>
+                <input type="tel" id="phone" required class="w-full bg-white/95 text-emerald-950 placeholder:text-emerald-700/60 px-4 py-3 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="08X-XXX-XXXX">
+              </div>
+            </div>
+            <div>
+              <label class="text-xs tracking-wider text-emerald-300 block mb-1.5">อีเมล (ไม่บังคับ)</label>
+              <input type="email" id="email" class="w-full bg-white/95 text-emerald-950 placeholder:text-emerald-700/60 px-4 py-3 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="you@email.com">
+            </div>
+            <div>
+              <label class="text-xs tracking-wider text-emerald-300 block mb-1.5">แปลงที่สนใจ (ระบุหมายเลข หรือ “ทั้งหมด”)</label>
+              <input type="text" id="plots-interest" class="w-full bg-white/95 text-emerald-950 placeholder:text-emerald-700/60 px-4 py-3 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="เช่น 12, 17, 33">
+            </div>
+            <div>
+              <label class="text-xs tracking-wider text-emerald-300 block mb-1.5">ข้อความเพิ่มเติม</label>
+              <textarea id="message" rows="3" class="w-full bg-white/95 text-emerald-950 placeholder:text-emerald-700/60 px-4 py-3 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="ต้องการผ่อนหรือสอบถามเรื่องเอกสาร..."></textarea>
+            </div>
+
+            <button type="submit"
+                    class="mt-2 w-full bg-white hover:bg-emerald-100 active:bg-white transition text-emerald-900 font-bold text-base py-[15px] rounded-3xl flex items-center justify-center gap-x-2 shadow-inner">
+              <span>ส่งข้อมูลการจอง / สอบถาม</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+            
+            <p class="text-center text-[10px] text-emerald-300/70 pt-1">เราจะติดต่อกลับภายใน 2 ชั่วโมง (ในเวลาทำการ)</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 py-8 text-xs">
+    <div class="tail-container px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-y-2 text-center md:text-left">
+        <div>© 2026 teedingoo.com — ขายที่ดิน อ.สังขะ จ.สุรินทร์</div>
+        <div class="flex gap-x-5 justify-center">
+          <a href="#" class="hover:text-white transition">นโยบายความเป็นส่วนตัว</a>
+          <a href="#" class="hover:text-white transition">เงื่อนไขการซื้อขาย</a>
+        </div>
+        <div class="text-emerald-400">ตัวอย่าง Landing Page • พร้อมใช้งานจริง</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div id="booking-modal" onclick="if (event.target.id === 'booking-modal') closeModal()" class="hidden fixed inset-0 bg-black/70 flex items-end md:items-center justify-center z-[100]">
+    <div onclick="event.stopImmediatePropagation()" class="modal w-full md:w-[420px] bg-white rounded-t-3xl md:rounded-3xl p-6 md:m-4">
+      <div class="flex justify-between items-start">
+        <div>
+          <div class="font-semibold text-xl tracking-tight text-emerald-900" id="modal-plot-title">จองแปลงที่ 00</div>
+          <div class="text-emerald-600" id="modal-plot-info">50 ตารางวา • 5,000,000 บาท</div>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 w-9 h-9 -mr-2 -mt-1">
+          <i class="fa-solid fa-times text-xl"></i>
+        </button>
+      </div>
+
+      <div class="my-6 h-px bg-slate-100"></div>
+
+      <form id="booking-form" onsubmit="submitBooking(event)">
+        <input type="hidden" id="modal-plot-number">
+        
+        <div class="grid grid-cols-1 gap-3">
+          <div>
+            <label class="text-xs font-medium text-slate-500 block mb-1">ชื่อ-นามสกุล <span class="text-red-500">*</span></label>
+            <input type="text" id="modal-name" required class="w-full border border-slate-200 focus:border-emerald-500 px-4 py-2.5 text-sm rounded-2xl">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-medium text-slate-500 block mb-1">เบอร์โทร <span class="text-red-500">*</span></label>
+              <input type="tel" id="modal-phone" required class="w-full border border-slate-200 focus:border-emerald-500 px-4 py-2.5 text-sm rounded-2xl">
+            </div>
+            <div>
+              <label class="text-xs font-medium text-slate-500 block mb-1">อีเมล</label>
+              <input type="email" id="modal-email" class="w-full border border-slate-200 focus:border-emerald-500 px-4 py-2.5 text-sm rounded-2xl">
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-medium text-slate-500 block mb-1">หมายเหตุ (เช่น ต้องการผ่อน 2 ปี)</label>
+            <textarea id="modal-note" rows="2" class="w-full border border-slate-200 focus:border-emerald-500 px-4 py-2.5 text-sm rounded-2xl"></textarea>
+          </div>
+        </div>
+
+        <div class="mt-6 flex gap-3">
+          <button type="button" onclick="closeModal()" 
+                  class="flex-1 py-3 text-sm font-medium border border-slate-200 hover:bg-slate-50 rounded-2xl">ยกเลิก</button>
+          <button type="submit" 
+                  class="flex-1 py-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-2xl text-sm font-semibold">ยืนยันการจอง</button>
+        </div>
+      </form>
+      
+      <p class="text-center mt-5 text-xs text-slate-400">หลังจากยืนยัน เราจะติดต่อกลับเพื่อยืนยันและดำเนินการต่อ</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind script configuration
+    function initializeTailwind() {
+      document.querySelectorAll('script').forEach(s => {
+        if (s.src.includes('tailwindcss')) {
+          // Already included in head
+        }
+      });
+      
+      // Tailwind play CDN config
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'thai': ['Inter', 'Noto Sans Thai', 'system-ui', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+
+    // Navbar scroll effect
+    function initNavbar() {
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          navbar.classList.add('nav-scrolled');
+        } else {
+          navbar.classList.remove('nav-scrolled');
+        }
+      });
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        const icon = mobileBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+      });
+    }
+
+    // Plot data
+    let plots = [];
+    const TOTAL_PLOTS = 50;
+    const RESERVED_PERCENT = 0.30;
+    const RESERVED_COUNT = Math.floor(TOTAL_PLOTS * RESERVED_PERCENT); // 15
+
+    // Predefined reserved plots (fixed for consistency)
+    const RESERVED_PLOTS = new Set([3, 7, 12, 14, 18, 19, 25, 27, 31, 33, 36, 40, 43, 47, 49]);
+
+    function generatePlots() {
+      plots = [];
+      for (let i = 1; i <= TOTAL_PLOTS; i++) {
+        const isReserved = RESERVED_PLOTS.has(i);
+        plots.push({
+          id: i,
+          reserved: isReserved,
+          price: 5000000
+        });
+      }
+    }
+
+    let currentFilter = 'all';
+
+    function renderPlots(filter = 'all') {
+      const container = document.getElementById('plot-grid');
+      container.innerHTML = '';
+      currentFilter = filter;
+
+      let filteredPlots = plots;
+      if (filter === 'available') {
+        filteredPlots = plots.filter(p => !p.reserved);
+      }
+
+      filteredPlots.forEach(plot => {
+        const div = document.createElement('div');
+        
+        if (plot.reserved) {
+          div.className = `plot reserved w-full aspect-square rounded-2xl flex flex-col items-center justify-center text-[10px] font-medium border bg-slate-200 border-slate-300 text-slate-500`;
+          div.innerHTML = `
+            <div class="font-mono text-[10px] opacity-70">L${plot.id.toString().padStart(2, '0')}</div>
+            <div class="text-[9px] mt-px text-slate-400">จองแล้ว</div>
+          `;
+        } else {
+          div.className = `plot w-full aspect-square rounded-2xl flex flex-col items-center justify-center text-[10px] font-semibold border bg-emerald-400 border-emerald-500 text-emerald-900 hover:bg-emerald-500 active:scale-95 shadow-sm`;
+          div.innerHTML = `
+            <div class="font-mono tracking-tighter">L${plot.id.toString().padStart(2, '0')}</div>
+            <div class="text-[8px] -mt-px opacity-70 font-medium">ว่าง</div>
+          `;
+          div.onclick = () => openBookingModal(plot.id);
+        }
+        
+        container.appendChild(div);
+      });
+    }
+
+    function filterPlots(type) {
+      renderPlots(type);
+    }
+
+    // Modal handling
+    let currentPlotId = null;
+
+    function openBookingModal(plotId) {
+      const plot = plots.find(p => p.id === plotId);
+      if (!plot || plot.reserved) return;
+
+      currentPlotId = plotId;
+
+      document.getElementById('modal-plot-title').innerText = `จองแปลงที่ ${plotId}`;
+      document.getElementById('modal-plot-info').innerText = `50 ตารางวา • ${plot.price.toLocaleString('th-TH')} บาท`;
+      document.getElementById('modal-plot-number').value = plotId;
+
+      // Pre-fill if possible from main form
+      const mainName = document.getElementById('name').value;
+      const mainPhone = document.getElementById('phone').value;
+      if (mainName) document.getElementById('modal-name').value = mainName;
+      if (mainPhone) document.getElementById('modal-phone').value = mainPhone;
+
+      document.getElementById('booking-modal').classList.remove('hidden');
+      document.getElementById('booking-modal').classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+      // reset form
+      document.getElementById('booking-form').reset();
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      
+      const plotId = parseInt(document.getElementById('modal-plot-number').value);
+      const name = document.getElementById('modal-name').value.trim();
+      const phone = document.getElementById('modal-phone').value.trim();
+
+      if (!name || !phone) {
+        alert('กรุณากรอกชื่อและเบอร์โทร');
+        return;
+      }
+
+      // Simulate reservation
+      const plotIndex = plots.findIndex(p => p.id === plotId);
+      if (plotIndex > -1) {
+        plots[plotIndex].reserved = true;
+      }
+
+      // Close modal & refresh grid
+      closeModal();
+      
+      // Show success toast
+      showSuccessToast(`จองแปลงที่ ${plotId} สำเร็จ!`, `ขอบคุณคุณ ${name} เราจะติดต่อกลับที่ ${phone} ภายใน 2 ชั่วโมง`);
+
+      // Re-render plot grid
+      renderPlots(currentFilter);
+    }
+
+    function showSuccessToast(title, message) {
+      const toast = document.createElement('div');
+      toast.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[200] bg-emerald-800 text-white px-6 py-4 rounded-3xl shadow-2xl flex items-start gap-x-4 max-w-xs md:max-w-sm`;
+      toast.innerHTML = `
+        <div class="pt-0.5">
+          <i class="fa-solid fa-check-circle text-emerald-300 text-xl"></i>
+        </div>
+        <div class="flex-1 text-sm">
+          <div class="font-semibold">${title}</div>
+          <div class="text-emerald-200 text-xs mt-0.5">${message}</div>
+        </div>
+        <button onclick="this.parentElement.remove()" class="text-emerald-300 hover:text-white ml-1">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      `;
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        if (toast && toast.parentNode) toast.parentNode.removeChild(toast);
+      }, 5200);
+    }
+
+    // Main contact form
+    function submitContactForm(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const plotsInterest = document.getElementById('plots-interest').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !phone) {
+        alert('กรุณากรอกชื่อและเบอร์โทรศัพท์');
+        return;
+      }
+
+      // Simple simulation
+      const btn = e.target.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `กำลังส่ง...`;
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+
+        const summary = plotsInterest ? `สนใจแปลง ${plotsInterest}` : 'สนใจข้อมูลทั่วไป';
+        
+        showSuccessToast(`ขอบคุณครับ คุณ${name}`, `เราได้รับข้อความแล้ว จะติดต่อกลับเร็วที่สุดที่ ${phone}`);
+        
+        // Reset form
+        e.target.reset();
+
+        // Optional: if they mentioned specific plots in main form, we can highlight
+        if (plotsInterest) {
+          setTimeout(() => {
+            document.getElementById('plots').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 1200);
+        }
+      }, 850);
+    }
+
+    // FAQ accordion
+    function toggleFaq(button) {
+      const answer = button.nextElementSibling;
+      const icon = button.querySelector('i');
+      
+      // Close all other
+      document.querySelectorAll('.faq-answer').forEach(ans => {
+        if (ans !== answer) {
+          ans.classList.add('hidden');
+          const otherIcon = ans.previousElementSibling.querySelector('i');
+          if (otherIcon) otherIcon.classList.remove('fa-chevron-up');
+          if (otherIcon) otherIcon.classList.add('fa-chevron-down');
+        }
+      });
+
+      answer.classList.toggle('hidden');
+      
+      if (!answer.classList.contains('hidden')) {
+        icon.classList.remove('fa-chevron-down');
+        icon.classList.add('fa-chevron-up');
+      } else {
+        icon.classList.remove('fa-chevron-up');
+        icon.classList.add('fa-chevron-down');
+      }
+    }
+
+    // Open Google Maps
+    function openMap() {
+      // Sangkha district, Surin
+      const query = encodeURIComponent("อำเภอสังขะ จังหวัดสุรินทร์");
+      const url = `https://www.google.com/maps/search/?api=1&query=${query}`;
+      window.open(url, '_blank');
+    }
+
+    // Initialize plot grid + everything
+    function initializePlots() {
+      generatePlots();
+      renderPlots('all');
+    }
+
+    function initEverything() {
+      initializeTailwind();
+      initNavbar();
+      initializePlots();
+
+      // Keyboard support for closing modal
+      document.addEventListener('keydown', function(e) {
+        if (e.key === "Escape") {
+          const modal = document.getElementById('booking-modal');
+          if (!modal.classList.contains('hidden')) {
+            closeModal();
+          }
+        }
+      });
+
+      // Make some reserved plots visually obvious on first load
+      console.log('%c[teedingoo] Landing page initialized. 15/50 plots reserved.', 'color:#166534');
+    }
+
+    // Boot
+    window.onload = initEverything;
+
+    // Expose a few helpers (useful during demo)
+    window.Teedingoo = {
+      showAllPlots: () => renderPlots('all'),
+      showAvailable: () => renderPlots('available'),
+      resetPlots: () => { generatePlots(); renderPlots(currentFilter); }
+    };
+  </script>
+</body>
+</html>
